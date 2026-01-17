@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medstation Applied Learning Experience 2026</title>
+    <style>
+        :root {
+            --primary-red: #CC1D1B;
+            --cta-red: #E30512;
+            --warm-neutral: #D0C9BD;
+            --light-bg: #F4EEE8;
+            --accent-brown: #998871;
+            --charcoal: #3C3C3C;
+            --white: #FFFFFF;
+            --success: #27AE60;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: var(--white);
+            min-height: 100vh;
+            color: var(--charcoal);
+        }
+        
+        .header {
+            background: var(--white);
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 3px solid var(--primary-red);
+        }
+        
+        .header-logo {
+            max-width: 320px;
+            height: auto;
+            margin-bottom: 15px;
+        }
+        
+        .header .subtitle {
+            font-size: 1.6rem;
+            color: var(--charcoal);
+            font-weight: 400;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+        
+        .header .date-badge {
+            display: inline-block;
+            background: var(--primary-red);
+            color: var(--white);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .welcome-box {
+            background: var(--light-bg);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            border-left: 5px solid var(--primary-red);
+        }
+        
+        .welcome-box h2 {
+            color: var(--primary-red);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .welcome-box p {
+            line-height: 1.7;
+            color: var(--charcoal);
+        }
+        
+        .warning-box {
+            background: #FFF5F5;
+            border-left: 5px solid var(--primary-red);
+            border-radius: 0 12px 12px 0;
+            padding: 20px 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+        
+        .warning-box strong {
+            color: var(--primary-red);
+        }
+        
+        .warning-box p {
+            line-height: 1.6;
+        }
+        
+        .progress-overview {
+            background: var(--warm-neutral);
+            border-radius: 12px;
+            padding: 25px 30px;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .progress-text {
+            font-size: 1.1rem;
+            color: var(--charcoal);
+        }
+        
+        .progress-bar-container {
+            flex: 1;
+            max-width: 400px;
+            min-width: 200px;
+        }
+        
+        .progress-bar {
+            height: 20px;
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-red), var(--cta-red));
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+        
+        .progress-count {
+            font-size: 0.9rem;
+            color: var(--charcoal);
+            margin-top: 8px;
+            text-align: right;
+        }
+        
+        .section-title {
+            color: var(--primary-red);
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--warm-neutral);
+        }
+        
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .module-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            border: 1px solid var(--warm-neutral);
+        }
+        
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+        
+        .module-card.critical {
+            border: 3px solid var(--primary-red);
+        }
+        
+        .module-header {
+            background: var(--charcoal);
+            color: white;
+            padding: 20px;
+            position: relative;
+        }
+        
+        .module-card.critical .module-header {
+            background: var(--primary-red);
+        }
+        
+        .module-number {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+        
+        .module-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        
+        .module-status {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+        
+        .status-complete {
+            background: var(--success);
+            color: white;
+        }
+        
+        .status-incomplete {
+            background: rgba(255,255,255,0.3);
+            color: white;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: var(--white);
+            color: var(--primary-red);
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            margin-left: 8px;
+            vertical-align: middle;
+            font-weight: bold;
+        }
+        
+        .module-body {
+            padding: 20px;
+            background: var(--white);
+        }
+        
+        .module-description {
+            color: var(--charcoal);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .module-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--accent-brown);
+        }
+        
+        .module-required {
+            background: #FADBD8;
+            color: #B03A2E;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+        
+        .resources-section {
+            margin-bottom: 50px;
+        }
+        
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        
+        .resource-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid var(--warm-neutral);
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .resource-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .resource-title {
+            color: var(--primary-red);
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+        
+        .resource-desc {
+            font-size: 0.9rem;
+            color: var(--charcoal);
+            line-height: 1.5;
+        }
+        
+        .footer {
+            background: var(--charcoal);
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+            margin-top: 50px;
+        }
+        
+        .footer p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+        
+        .footer .tagline {
+            color: var(--primary-red);
+            font-style: italic;
+            margin-top: 10px;
+            font-size: 1rem;
+        }
+        
+        .footer .contact {
+            margin-top: 15px;
+            font-size: 0.85rem;
+            color: var(--warm-neutral);
+        }
+        
+        .footer .contact a {
+            color: var(--warm-neutral);
+        }
+        
+        @media (max-width: 600px) {
+            .header-logo { max-width: 250px; }
+            .header .subtitle { font-size: 1.3rem; }
+            .modules-grid { grid-template-columns: 1fr; }
+            .resources-grid { grid-template-columns: 1fr; }
+            .progress-overview { flex-direction: column; text-align: center; }
+            .progress-bar-container { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="logo.png" alt="Medstation - A Clínica do Brasileiro no Mundo" class="header-logo">
+        <div class="subtitle">Applied Learning Experience</div>
+        <div class="date-badge">January 2026</div>
+    </div>
+    
+    <div class="container">
+        <div class="welcome-box">
+            <h2>Welcome! 👋</h2>
+            <p>This learning experience will introduce you to U.S. healthcare operations through interactive modules and hands-on projects. Complete the six foundation modules below, then work with your mentor on your assigned project. Remember: the primary purpose is your learning—focus on understanding deeply and asking great questions.</p>
+        </div>
+        
+        <div class="warning-box">
+            <p><strong>⚠️ HIPAA Requirement:</strong> You must score 80% or higher on the F4: HIPAA & Compliance quiz by Wednesday, January 22nd to continue in the program. This is non-negotiable.</p>
+        </div>
+        
+        <div class="progress-overview">
+            <div class="progress-text">
+                <strong>Your Progress</strong>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                </div>
+                <div class="progress-count"><span id="completedCount">0</span> of 6 modules completed</div>
+            </div>
+        </div>
+        
+        <h2 class="section-title">📚 Foundation Modules</h2>
+        <div class="modules-grid">
+            <a href="F1_healthcare_organizations.html" class="module-card" data-module="F1">
+                <div class="module-header">
+                    <div class="module-number">Module F1</div>
+                    <div class="module-title">Healthcare Organizations</div>
+                    <div class="module-status status-incomplete" id="status-F1">○</div>
+                </div>
+                <div class="module-body">
+                    <div class="module-description">Learn about healthcare delivery systems, organizational structures, and where Medstation fits in the industry landscape.</div>
+                    <div class="module-meta">
+                        <span>⏱️ ~45 min</span>
+                        <span>📝 Quiz included</span>
+                    </div>
+                </div>
+            </a>
+            
+            <a href="F2_healthcare_markets.html" class="module-card" data-module="F2">
+                <div class="module-header">
+                    <div class="module-number">Module F2</div>
+                    <div class="module-title">Healthcare Markets</div>
+                    <div class="module-status status-incomplete" id="status-F2">○</div>
+                </div>
+                <div class="module-body">
+                    <div class="module-description">Understand payers, patients, and market dynamics. Learn how healthcare organizations compete and grow.</div>
+                    <div class="module-meta">
+                        <span>⏱️ ~45 min</span>
+                        <span>📝 Quiz included</span>
+                    </div>
+                </div>
+            </a>
+            
+            <a href="F3_healthcare_business.html" class="module-card" data-module="F3">
+                <div class="module-header">
+                    <div class="module-number">Module F3</div>
+                    <div class="module-title">Healthcare Business</div>
+                    <div class="module-status status-incomplete" id="status-F3">○</div>
+                </div>
+                <div class="module-body">
+                    <div class="module-description">Master the revenue cycle, reimbursement models, and financial fundamentals of healthcare organizations.</div>
+                    <div class="module-meta">
+                        <span>⏱️ ~60 min</span>
+                        <span>📝 Quiz included</span>
+                    </div>
+                </div>
+            </a>
+            
+            <a href="F4_hipaa_compliance.html" class="module-card critical" data-module="F4">
+                <div class="module-header">
+                    <div class="module-number">Module F4 <span class="badge">REQUIRED</span></div>
+                    <div class="module-title">HIPAA & Compliance</div>
+                    <div class="module-status status-incomplete" id="status-F4">○</div>
+                </div>
+                <div class="module-body">
+                    <div class="module-description">Critical training on patient privacy, data security, and your compliance responsibilities. <strong>Minimum 80% quiz score required.</strong></div>
+                    <div class="module-meta">
+                        <span>⏱️ ~45 min</span>
+                        <span class="module-required">80% REQUIRED</span>
+                    </div>
+                </div>
+            </a>
+            
+            <a href="F5_healthcare_delivery.html" class="module-card" data-module="F5">
+                <div class="module-header">
+                    <div class="module-number">Module F5</div>
+                    <div class="module-title">Healthcare Delivery</div>
+                    <div class="module-status status-incomplete" id="status-F5">○</div>
+                </div>
+                <div class="module-body">
+                    <div class="module-description">Explore care models, patient journeys, and the operational metrics that drive quality healthcare.</div>
+                    <div class="module-meta">
+                        <span>⏱️ ~45 min</span>
+                        <span>📝 Quiz included</span>
+                    </div>
+                </div>
+            </a>
+            
+            <a href="F6_professional_skills.html" class="module-card" data-module="F6">
+                <div class="module-header">
+                    <div class="module-number">Module F6</div>
+                    <div class="module-title">Professional Skills</div>
+                    <div class="module-status status-incomplete" id="status-F6">○</div>
+                </div>
+                <div class="module-body">
+                    <div class="module-description">Develop communication, documentation, and presentation skills essential for healthcare professionals.</div>
+                    <div class="module-meta">
+                        <span>⏱️ ~40 min</span>
+                        <span>📝 Quiz included</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+        
+        <h2 class="section-title">🛠️ Resources</h2>
+        <div class="resources-section">
+            <div class="resources-grid">
+                <a href="Evaluation_Rubric.html" class="resource-card">
+                    <div class="resource-icon">📋</div>
+                    <div class="resource-title">Evaluation Rubric</div>
+                    <div class="resource-desc">See how your performance will be assessed throughout the program</div>
+                </a>
+                <a href="Certificate_Template.html" class="resource-card">
+                    <div class="resource-icon">🏆</div>
+                    <div class="resource-title">Certificate Preview</div>
+                    <div class="resource-desc">View the completion certificate template</div>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>Medstation Applied Learning Experience | January 2026</p>
+        <p class="tagline">A Clínica do Brasileiro no Mundo</p>
+        <p class="contact">Questions? Contact <a href="mailto:careers@medstation.com">careers@medstation.com</a></p>
+    </div>
+    
+    <script>
+        // Check completion status from localStorage
+        function updateProgress() {
+            const modules = ['F1', 'F2', 'F3', 'F4', 'F5', 'F6'];
+            let completed = 0;
+            
+            modules.forEach(mod => {
+                const key = `medstation_${mod.toLowerCase()}_completed`;
+                const isComplete = localStorage.getItem(key) === 'true';
+                const statusEl = document.getElementById(`status-${mod}`);
+                
+                if (isComplete) {
+                    completed++;
+                    if (statusEl) {
+                        statusEl.textContent = '✓';
+                        statusEl.classList.remove('status-incomplete');
+                        statusEl.classList.add('status-complete');
+                    }
+                }
+            });
+            
+            // Update progress bar
+            const percent = (completed / 6) * 100;
+            document.getElementById('progressFill').style.width = percent + '%';
+            document.getElementById('completedCount').textContent = completed;
+        }
+        
+        // Run on page load
+        updateProgress();
+    </script>
+</body>
+</html>

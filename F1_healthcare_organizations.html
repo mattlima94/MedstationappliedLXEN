@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1: Healthcare Organizations | Medstation Applied Learning</title>
+    <style>
+        :root {
+            --primary-red: #CC1D1B;
+            --cta-red: #E30512;
+            --warm-neutral: #D0C9BD;
+            --light-bg: #F4EEE8;
+            --accent-brown: #998871;
+            --charcoal: #3C3C3C;
+            --text-medium: #5D6D7E;
+            --border: #E0E0E0;
+            --white: #FFFFFF;
+            --success: #27AE60;
+            --error: #E74C3C;
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--charcoal);
+            background-color: var(--white);
+        }
+        
+        /* Header */
+        .header {
+            background: var(--white);
+            color: var(--charcoal);
+            padding: 20px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            border-bottom: 3px solid var(--primary-red);
+        }
+        
+        .header-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: var(--primary-red);
+        }
+        
+        .tagline {
+            font-size: 12px;
+            color: var(--accent-brown);
+            font-style: italic;
+        }
+        
+        .module-badge {
+            background: var(--primary-red);
+            color: var(--white);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        /* Progress Bar */
+        .progress-container {
+            background: var(--light-bg);
+            padding: 15px 40px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .progress-inner { max-width: 1000px; margin: 0 auto; }
+        
+        .progress-label {
+            font-size: 14px;
+            color: var(--text-medium);
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .progress-bar {
+            background: var(--white);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, var(--primary-red), var(--cta-red));
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 4px;
+        }
+        
+        /* Main Content */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .module-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid var(--light-bg);
+        }
+        
+        .module-number {
+            display: inline-block;
+            background: var(--primary-red);
+            color: var(--white);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            line-height: 60px;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        h1 {
+            font-size: 32px;
+            color: var(--charcoal);
+            margin-bottom: 10px;
+        }
+        
+        .duration {
+            color: var(--text-medium);
+            font-size: 14px;
+        }
+        
+        .duration span {
+            background: var(--light-bg);
+            padding: 4px 12px;
+            border-radius: 12px;
+            margin-left: 5px;
+        }
+        
+        /* Objectives */
+        .objectives {
+            background: var(--light-bg);
+            border-left: 4px solid var(--primary-red);
+            padding: 25px 30px;
+            margin-bottom: 40px;
+            border-radius: 0 12px 12px 0;
+        }
+        
+        .objectives h2 {
+            color: var(--primary-red);
+            font-size: 18px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .objectives ul {
+            margin-left: 25px;
+        }
+        
+        .objectives li {
+            margin-bottom: 8px;
+            color: var(--charcoal);
+        }
+        
+        /* Content Sections */
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        h2 {
+            font-size: 24px;
+            color: var(--primary-red);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-bg);
+        }
+        
+        h3 {
+            font-size: 20px;
+            color: var(--charcoal);
+            margin: 25px 0 15px 0;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+        
+        ul, ol {
+            margin: 15px 0 15px 25px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+        }
+        
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--white);
+        }
+        
+        th {
+            background: var(--charcoal);
+            color: var(--white);
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        tr:hover {
+            background: var(--light-bg);
+        }
+        
+        /* Key Concept Box */
+        .key-concept {
+            background: var(--light-bg);
+            border-left: 4px solid var(--primary-red);
+            padding: 20px 25px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .key-concept-title {
+            font-weight: bold;
+            color: var(--primary-red);
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        /* Callout Box */
+        .callout {
+            background: #FFF5F5;
+            border: 1px solid var(--primary-red);
+            border-left: 4px solid var(--primary-red);
+            padding: 20px 25px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .callout-title {
+            font-weight: bold;
+            color: var(--primary-red);
+            margin-bottom: 10px;
+        }
+        
+        /* Quiz Section */
+        .quiz-section {
+            background: var(--light-bg);
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 50px;
+        }
+        
+        .quiz-section h2 {
+            text-align: center;
+            border-bottom: none;
+            margin-bottom: 10px;
+        }
+        
+        .question {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--charcoal);
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+        
+        .question-number {
+            background: var(--primary-red);
+            color: var(--white);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .option:hover {
+            border-color: var(--primary-red);
+            background: var(--light-bg);
+        }
+        
+        .option input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary-red);
+        }
+        
+        .option.correct {
+            border-color: var(--success);
+            background: #D5F5E3;
+        }
+        
+        .option.incorrect {
+            border-color: var(--error);
+            background: #FADBD8;
+        }
+        
+        .feedback {
+            margin-top: 15px;
+            padding: 12px 15px;
+            border-radius: 6px;
+            display: none;
+            font-size: 14px;
+        }
+        
+        .feedback.show {
+            display: block;
+        }
+        
+        .feedback.correct {
+            background: #D5F5E3;
+            color: #1D8348;
+        }
+        
+        .feedback.incorrect {
+            background: #FADBD8;
+            color: #922B21;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: var(--primary-red);
+            color: var(--white);
+        }
+        
+        .btn-primary:hover {
+            background: var(--cta-red);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(204, 29, 27, 0.3);
+        }
+        
+        .btn-success {
+            background: var(--success);
+            color: var(--white);
+        }
+        
+        .btn-success:hover {
+            background: #219A52;
+        }
+        
+        .quiz-controls {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        /* Results */
+        .results {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            background: var(--white);
+            border-radius: 12px;
+            margin-top: 30px;
+        }
+        
+        .results.show {
+            display: block;
+        }
+        
+        .score-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--primary-red);
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 36px;
+            font-weight: bold;
+        }
+        
+        .score-label {
+            font-size: 12px;
+            font-weight: normal;
+            opacity: 0.9;
+        }
+        
+        .results-message {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+        
+        /* Navigation */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid var(--light-bg);
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--charcoal);
+            color: var(--white);
+            text-align: center;
+            padding: 30px;
+            margin-top: 60px;
+        }
+        
+        .footer p {
+            margin-bottom: 5px;
+        }
+        
+        .footer .tagline {
+            color: var(--primary-red);
+            font-style: italic;
+            margin-top: 10px;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .header { padding: 15px 20px; }
+            .header-content { flex-direction: column; text-align: center; }
+            .container { padding: 25px 15px; }
+            h1 { font-size: 26px; }
+            h2 { font-size: 22px; }
+            .quiz-section { padding: 25px 15px; }
+            .question { padding: 20px 15px; }
+            .nav-buttons { flex-direction: column; gap: 15px; }
+            .nav-buttons .btn { width: 100%; text-align: center; }
+        }
+        
+        /* Print Styles */
+        @media print {
+            .header, .progress-container, .quiz-section, .nav-buttons, .footer { display: none; }
+            .container { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div>
+                    <div class="logo">MEDSTATION</div>
+                    <div class="tagline">A Clínica do Brasileiro no Mundo</div>
+                </div>
+            </div>
+            <div class="module-badge">Foundation Module 1 of 6</div>
+        </div>
+    </header>
+    
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-inner">
+            <div class="progress-label">
+                <span>Module Progress</span>
+                <span id="progress-text">0% Complete</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <main class="container">
+        <div class="module-header">
+            <div class="module-number">F1</div>
+            <h1>Healthcare Organizations</h1>
+            <p class="duration">Estimated Time: <span>45-60 minutes</span></p>
+        </div>
+        
+        <!-- Learning Objectives -->
+        <div class="objectives">
+            <h2>🎯 Learning Objectives</h2>
+            <p>By the end of this module, you will be able to:</p>
+            <ul>
+                <li>Identify the major types of healthcare organizations in the U.S.</li>
+                <li>Understand the role of primary care in the healthcare system</li>
+                <li>Describe Medstation's organizational structure, mission, and market position</li>
+                <li>Understand key stakeholder relationships in healthcare delivery</li>
+                <li>Recognize the unique characteristics of community-focused healthcare</li>
+            </ul>
+        </div>
+        
+        <!-- Section 1 -->
+        <div class="section" id="section-1">
+            <h2>1. Overview of Healthcare Organizations</h2>
+            
+            <p>The U.S. healthcare system comprises a diverse ecosystem of organizations, each serving distinct purposes and populations. Understanding this landscape is essential for anyone working in healthcare operations or administration.</p>
+            
+            <h3>Types of Healthcare Organizations</h3>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Organization Type</th>
+                            <th>Primary Function</th>
+                            <th>Examples</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Hospitals</strong></td>
+                            <td>Inpatient care, emergency services, surgeries</td>
+                            <td>HCA Healthcare, Mayo Clinic, community hospitals</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Primary Care Clinics</strong></td>
+                            <td>Preventive care, chronic disease management, first point of contact</td>
+                            <td>Private practices, community health centers, retail clinics</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Specialty Practices</strong></td>
+                            <td>Focused expertise (cardiology, orthopedics, dermatology, etc.)</td>
+                            <td>Single-specialty groups, ambulatory surgery centers</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Urgent Care Centers</strong></td>
+                            <td>Non-emergency acute care outside regular office hours</td>
+                            <td>Walk-in clinics, retail health clinics</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Health Systems</strong></td>
+                            <td>Integrated networks of facilities and services</td>
+                            <td>Kaiser Permanente, Geisinger, Cleveland Clinic</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="key-concept">
+                <div class="key-concept-title">💡 Key Concept</div>
+                <p><strong>Continuum of Care:</strong> Healthcare organizations increasingly work together to provide coordinated care across settings—from preventive visits at primary care clinics to specialty consultations to hospital admissions and post-discharge follow-up. This integration improves outcomes and reduces costs.</p>
+            </div>
+            
+            <h3>The Central Role of Primary Care</h3>
+            
+            <p>Primary care serves as the foundation of effective healthcare systems. Primary care providers (PCPs) act as the first point of contact for patients and coordinate their overall health needs. Research consistently shows that healthcare systems with strong primary care foundations have:</p>
+            
+            <ul>
+                <li>Better health outcomes at the population level</li>
+                <li>Lower overall healthcare costs</li>
+                <li>Higher patient satisfaction</li>
+                <li>More equitable distribution of health services</li>
+            </ul>
+            
+            <p>This is why organizations like Medstation focus on building strong primary care networks—they create the greatest impact for communities while establishing sustainable business models.</p>
+        </div>
+        
+        <!-- Section 2 -->
+        <div class="section" id="section-2">
+            <h2>2. Medstation: Mission and Model</h2>
+            
+            <p>Medstation is a 9-clinic primary care network serving Brazilian and Brazilian-American communities, primarily in Florida. Understanding Medstation's unique positioning helps contextualize all program projects.</p>
+            
+            <h3>Mission Statement</h3>
+            <div class="key-concept">
+                <div class="key-concept-title">🎯 Medstation Mission</div>
+                <p><strong>"A Clínica do Brasileiro no Mundo" — The Brazilian's Clinic in the World.</strong> Medstation exists to provide culturally appropriate, high-quality primary care to Brazilian and Brazilian-American communities, addressing both healthcare needs and the unique challenges of immigrant populations navigating the U.S. healthcare system.</p>
+            </div>
+            
+            <h3>Organizational Structure</h3>
+            <p>Medstation operates as a growing primary care network with several key characteristics:</p>
+            
+            <ul>
+                <li><strong>9 clinics</strong> in Florida with national expansion plans</li>
+                <li><strong>Premium Health Center model</strong> with asset-light expansion strategy</li>
+                <li><strong>Hybrid care delivery</strong>: in-person + telehealth services</li>
+                <li><strong>Integrated electronic health records (EHR)</strong> for seamless patient data management</li>
+                <li><strong>AI-powered patient engagement tools</strong> for appointment reminders and follow-up care</li>
+            </ul>
+            
+            <h3>Target Population</h3>
+            <p>Medstation's focus on Brazilian and Brazilian-American communities creates unique operational considerations:</p>
+            
+            <ul>
+                <li><strong>Language:</strong> Portuguese-speaking providers and staff</li>
+                <li><strong>Cultural competency:</strong> Understanding Brazilian healthcare expectations and practices</li>
+                <li><strong>Immigration-sensitive:</strong> Awareness of documentation concerns and barriers to care</li>
+                <li><strong>Community trust:</strong> Building relationships through cultural alignment and word-of-mouth</li>
+            </ul>
+            
+            <div class="callout">
+                <div class="callout-title">📊 By the Numbers</div>
+                <p>The Brazilian-American population in Florida represents a vibrant community, with significant concentrations in South Florida. Many immigrants face language barriers, unfamiliarity with U.S. healthcare systems, and concerns about accessing care. Medstation addresses these challenges through culturally competent, community-focused care delivery.</p>
+            </div>
+            
+            <h3>The Premium Health Center Model</h3>
+            <p>Medstation's expansion strategy centers on the Premium Health Center approach:</p>
+            
+            <ul>
+                <li><strong>Asset-light operations:</strong> Leased spaces with standardized buildouts reduce capital requirements</li>
+                <li><strong>Standardized processes:</strong> Consistent patient experience across all locations</li>
+                <li><strong>Technology-enabled:</strong> Electronic systems streamline scheduling, billing, and patient communication</li>
+                <li><strong>Scalable infrastructure:</strong> Shared services (billing, IT, HR) support efficient growth</li>
+            </ul>
+        </div>
+        
+        <!-- Section 3 -->
+        <div class="section" id="section-3">
+            <h2>3. Healthcare Stakeholder Relationships</h2>
+            
+            <p>Healthcare organizations interact with multiple stakeholder groups. Understanding these relationships is essential for anyone working in healthcare operations.</p>
+            
+            <h3>Key Stakeholder Groups</h3>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Stakeholder</th>
+                            <th>Role</th>
+                            <th>Key Interests</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Patients</strong></td>
+                            <td>Primary customers; care recipients</td>
+                            <td>Quality care, access, affordability, positive experience</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Providers</strong></td>
+                            <td>Physicians, NPs, PAs delivering care</td>
+                            <td>Clinical autonomy, manageable workload, fair compensation</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Payers</strong></td>
+                            <td>Insurance companies, Medicare, Medicaid</td>
+                            <td>Cost control, quality outcomes, network adequacy</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Regulators</strong></td>
+                            <td>State/federal agencies (CMS, HHS, state DOH)</td>
+                            <td>Compliance, quality standards, public health protection</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Communities</strong></td>
+                            <td>Local populations served</td>
+                            <td>Access to care, trust, cultural responsiveness</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="key-concept">
+                <div class="key-concept-title">💡 Key Concept</div>
+                <p><strong>Stakeholder Alignment:</strong> Successful healthcare organizations find ways to align stakeholder interests. For example, improving patient outcomes often reduces costs for payers while increasing satisfaction for patients and professional fulfillment for providers. The best operational decisions create value for multiple stakeholders simultaneously.</p>
+            </div>
+            
+            <h3>Medstation's Stakeholder Approach</h3>
+            <p>Medstation's community-focused model creates natural alignment with key stakeholders:</p>
+            
+            <ul>
+                <li><strong>Patients:</strong> Culturally appropriate care in their language builds trust and improves adherence</li>
+                <li><strong>Providers:</strong> Working with familiar cultural context and motivated patients increases job satisfaction</li>
+                <li><strong>Payers:</strong> Strong primary care reduces expensive emergency visits and hospitalizations</li>
+                <li><strong>Communities:</strong> A trusted healthcare "home" strengthens community health overall</li>
+            </ul>
+        </div>
+        
+        <!-- Section 4 -->
+        <div class="section" id="section-4">
+            <h2>4. Key Takeaways</h2>
+            
+            <p>Before moving to the quiz, review these essential concepts:</p>
+            
+            <div class="key-concept">
+                <div class="key-concept-title">📋 Summary</div>
+                <ul>
+                    <li><strong>Healthcare organizations vary widely</strong> in structure, funding, and purpose—from large health systems to specialized clinics to community-focused practices.</li>
+                    <li><strong>Primary care is foundational</strong> to effective healthcare systems, serving as the first point of contact and coordinator of patient care.</li>
+                    <li><strong>Medstation is a private primary care network</strong> serving Brazilian/Brazilian-American communities with cultural competence and operational flexibility.</li>
+                    <li><strong>"A Clínica do Brasileiro no Mundo"</strong> reflects Medstation's mission to be the trusted healthcare home for Brazilian communities worldwide.</li>
+                    <li><strong>Multiple stakeholders</strong> influence healthcare operations; aligning their interests drives organizational success.</li>
+                    <li><strong>Community-focused care</strong> requires understanding cultural, linguistic, and social factors affecting the target population.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Quiz Section -->
+        <div class="quiz-section" id="quiz-section">
+            <h2>📝 Knowledge Check</h2>
+            <p style="text-align: center; margin-bottom: 30px; color: var(--text-medium);">Test your understanding of healthcare organizations. Answer all questions to complete this module.</p>
+            
+            <!-- Question 1 -->
+            <div class="question" id="q1">
+                <div class="question-text">
+                    <span class="question-number">1</span>
+                    What is the primary function of primary care in the healthcare system?
+                </div>
+                <div class="options">
+                    <label class="option" data-value="a">
+                        <input type="radio" name="q1" value="a">
+                        Performing complex surgeries and procedures
+                    </label>
+                    <label class="option" data-value="b">
+                        <input type="radio" name="q1" value="b">
+                        Serving as the first point of contact and coordinating overall patient care
+                    </label>
+                    <label class="option" data-value="c">
+                        <input type="radio" name="q1" value="c">
+                        Processing insurance claims and billing
+                    </label>
+                    <label class="option" data-value="d">
+                        <input type="radio" name="q1" value="d">
+                        Providing specialized treatment for rare diseases
+                    </label>
+                </div>
+                <div class="feedback" id="feedback-q1"></div>
+            </div>
+            
+            <!-- Question 2 -->
+            <div class="question" id="q2">
+                <div class="question-text">
+                    <span class="question-number">2</span>
+                    Medstation is best described as:
+                </div>
+                <div class="options">
+                    <label class="option" data-value="a">
+                        <input type="radio" name="q2" value="a">
+                        A large hospital system with emergency services
+                    </label>
+                    <label class="option" data-value="b">
+                        <input type="radio" name="q2" value="b">
+                        A private primary care network serving Brazilian/Brazilian-American communities
+                    </label>
+                    <label class="option" data-value="c">
+                        <input type="radio" name="q2" value="c">
+                        An insurance company that also provides care
+                    </label>
+                    <label class="option" data-value="d">
+                        <input type="radio" name="q2" value="d">
+                        A government-run public health department
+                    </label>
+                </div>
+                <div class="feedback" id="feedback-q2"></div>
+            </div>
+            
+            <!-- Question 3 -->
+            <div class="question" id="q3">
+                <div class="question-text">
+                    <span class="question-number">3</span>
+                    What does "A Clínica do Brasileiro no Mundo" mean, and why is it significant for Medstation?
+                </div>
+                <div class="options">
+                    <label class="option" data-value="a">
+                        <input type="radio" name="q3" value="a">
+                        "Health for All Brazilians" — emphasizes low-cost services
+                    </label>
+                    <label class="option" data-value="b">
+                        <input type="radio" name="q3" value="b">
+                        "The Brazilian's Clinic in the World" — reflects the mission to be a trusted healthcare home for Brazilian communities globally
+                    </label>
+                    <label class="option" data-value="c">
+                        <input type="radio" name="q3" value="c">
+                        "Brazilian Quality Healthcare" — emphasizes clinical excellence
+                    </label>
+                    <label class="option" data-value="d">
+                        <input type="radio" name="q3" value="d">
+                        "World Class Brazilian Care" — focuses on luxury medical services
+                    </label>
+                </div>
+                <div class="feedback" id="feedback-q3"></div>
+            </div>
+            
+            <!-- Question 4 -->
+            <div class="question" id="q4">
+                <div class="question-text">
+                    <span class="question-number">4</span>
+                    Which stakeholder group is primarily interested in "cost control, outcomes, and network adequacy"?
+                </div>
+                <div class="options">
+                    <label class="option" data-value="a">
+                        <input type="radio" name="q4" value="a">
+                        Patients
+                    </label>
+                    <label class="option" data-value="b">
+                        <input type="radio" name="q4" value="b">
+                        Providers
+                    </label>
+                    <label class="option" data-value="c">
+                        <input type="radio" name="q4" value="c">
+                        Payers (insurance companies)
+                    </label>
+                    <label class="option" data-value="d">
+                        <input type="radio" name="q4" value="d">
+                        Communities
+                    </label>
+                </div>
+                <div class="feedback" id="feedback-q4"></div>
+            </div>
+            
+            <!-- Question 5 -->
+            <div class="question" id="q5">
+                <div class="question-text">
+                    <span class="question-number">5</span>
+                    What is a key characteristic of Medstation's Premium Health Center model?
+                </div>
+                <div class="options">
+                    <label class="option" data-value="a">
+                        <input type="radio" name="q5" value="a">
+                        Building large hospitals in each location
+                    </label>
+                    <label class="option" data-value="b">
+                        <input type="radio" name="q5" value="b">
+                        Asset-light operations with standardized processes and shared services
+                    </label>
+                    <label class="option" data-value="c">
+                        <input type="radio" name="q5" value="c">
+                        Operating only through telehealth with no physical locations
+                    </label>
+                    <label class="option" data-value="d">
+                        <input type="radio" name="q5" value="d">
+                        Focusing exclusively on specialty care services
+                    </label>
+                </div>
+                <div class="feedback" id="feedback-q5"></div>
+            </div>
+            
+            <!-- Quiz Controls -->
+            <div class="quiz-controls">
+                <button class="btn btn-primary" id="submit-quiz" onclick="submitQuiz()">Submit Answers</button>
+            </div>
+            
+            <!-- Results -->
+            <div class="results" id="results">
+                <div class="score-circle">
+                    <span id="score-number">0</span>
+                    <span class="score-label">out of 5</span>
+                </div>
+                <p class="results-message" id="results-message"></p>
+                <button class="btn btn-success" id="continue-btn" onclick="completeModule()">Continue to Module F2 →</button>
+            </div>
+        </div>
+        
+        <!-- Navigation -->
+        <div class="nav-buttons">
+            <a href="index.html" class="btn btn-primary">← Back to Dashboard</a>
+            <a href="F2_healthcare_markets.html" class="btn btn-primary" id="next-module" style="display: none;">Next: Healthcare Markets →</a>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <p><strong>Medstation Applied Learning Experience</strong></p>
+        <p>Module F1: Healthcare Organizations</p>
+        <p class="tagline">A Clínica do Brasileiro no Mundo</p>
+        <p style="margin-top: 15px; font-size: 14px; opacity: 0.8;">© 2026 Medstation. All rights reserved.</p>
+    </footer>
+    
+    <script>
+        // Quiz answers and feedback
+        const answers = {
+            q1: { correct: 'b', feedback: 'Correct! Primary care serves as the first point of contact for patients and coordinates their overall health needs across the healthcare system.' },
+            q2: { correct: 'b', feedback: 'Correct! Medstation is a private primary care network that specifically serves Brazilian and Brazilian-American communities, primarily in Florida.' },
+            q3: { correct: 'b', feedback: 'Correct! "A Clínica do Brasileiro no Mundo" means "The Brazilian\'s Clinic in the World," reflecting Medstation\'s mission to be a trusted healthcare home for Brazilian communities globally.' },
+            q4: { correct: 'c', feedback: 'Correct! Payers (insurance companies, Medicare, Medicaid) are primarily focused on controlling costs while ensuring quality outcomes and adequate provider networks.' },
+            q5: { correct: 'b', feedback: 'Correct! The Premium Health Center model uses asset-light operations (leased spaces with standardized buildouts), standardized processes, and shared services to enable efficient expansion.' }
+        };
+        
+        const wrongFeedback = {
+            q1: 'Incorrect. Primary care serves as the first point of contact and coordinator of patient care—not surgeries or specialized treatments.',
+            q2: 'Incorrect. Medstation is a private primary care network serving Brazilian and Brazilian-American communities, not a hospital, insurance company, or government entity.',
+            q3: 'Incorrect. "A Clínica do Brasileiro no Mundo" is Portuguese for "The Brazilian\'s Clinic in the World," reflecting Medstation\'s mission to be a trusted healthcare home for Brazilian communities.',
+            q4: 'Incorrect. Payers (insurance companies) focus on cost control, outcomes, and network adequacy. Patients care about quality and access; providers about autonomy and compensation.',
+            q5: 'Incorrect. The Premium Health Center model uses asset-light operations with standardized processes and shared services—not hospitals, telehealth-only, or specialty focus.'
+        };
+        
+        // Track scroll progress
+        let maxScroll = 0;
+        const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+        
+        window.addEventListener('scroll', function() {
+            const scrolled = window.scrollY;
+            if (scrolled > maxScroll) {
+                maxScroll = scrolled;
+                const progress = Math.min(Math.round((maxScroll / totalHeight) * 100), 100);
+                document.getElementById('progress-fill').style.width = progress + '%';
+                document.getElementById('progress-text').textContent = progress + '% Complete';
+            }
+        });
+        
+        // Quiz functionality
+        function submitQuiz() {
+            let score = 0;
+            const totalQuestions = 5;
+            
+            for (let i = 1; i <= totalQuestions; i++) {
+                const question = document.querySelector(`input[name="q${i}"]:checked`);
+                const feedbackEl = document.getElementById(`feedback-q${i}`);
+                const options = document.querySelectorAll(`#q${i} .option`);
+                
+                // Reset options
+                options.forEach(opt => {
+                    opt.classList.remove('correct', 'incorrect');
+                });
+                
+                if (question) {
+                    const userAnswer = question.value;
+                    const correctAnswer = answers[`q${i}`].correct;
+                    
+                    if (userAnswer === correctAnswer) {
+                        score++;
+                        question.closest('.option').classList.add('correct');
+                        feedbackEl.textContent = answers[`q${i}`].feedback;
+                        feedbackEl.classList.remove('incorrect');
+                        feedbackEl.classList.add('correct', 'show');
+                    } else {
+                        question.closest('.option').classList.add('incorrect');
+                        // Highlight correct answer
+                        options.forEach(opt => {
+                            if (opt.dataset.value === correctAnswer) {
+                                opt.classList.add('correct');
+                            }
+                        });
+                        feedbackEl.textContent = wrongFeedback[`q${i}`];
+                        feedbackEl.classList.remove('correct');
+                        feedbackEl.classList.add('incorrect', 'show');
+                    }
+                } else {
+                    feedbackEl.textContent = 'Please select an answer.';
+                    feedbackEl.classList.remove('correct');
+                    feedbackEl.classList.add('incorrect', 'show');
+                }
+            }
+            
+            // Show results
+            const resultsEl = document.getElementById('results');
+            const scoreEl = document.getElementById('score-number');
+            const messageEl = document.getElementById('results-message');
+            
+            scoreEl.textContent = score;
+            resultsEl.classList.add('show');
+            
+            if (score === totalQuestions) {
+                messageEl.textContent = 'Excellent! You have a solid understanding of healthcare organizations.';
+            } else if (score >= 3) {
+                messageEl.textContent = 'Good work! Review the questions you missed before continuing.';
+            } else {
+                messageEl.textContent = 'Consider reviewing the module content before moving on.';
+            }
+            
+            // Disable submit button
+            document.getElementById('submit-quiz').disabled = true;
+            document.getElementById('submit-quiz').textContent = 'Submitted';
+        }
+        
+        function completeModule() {
+            // Mark module as complete in localStorage
+            localStorage.setItem('medstation_f1_completed', 'true');
+            
+            // Show next module button
+            document.getElementById('next-module').style.display = 'inline-block';
+            
+            // Navigate to next module
+            window.location.href = 'F2_healthcare_markets.html';
+        }
+    </script>
+</body>
+</html>
